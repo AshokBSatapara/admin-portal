@@ -1,0 +1,17 @@
+<div class="table-responsive" *ngIf="columns && data">
+  <table class="table table-hover table-bordered table-striped mb-0 bg-white">
+    <thead>
+      <tr>
+        <!-- Dynamically render table headers based on the `columns` array -->
+        <th class="table-light" *ngFor="let col of columns" scope="col">{{ col.val }}</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Dynamically render table rows based on the `data` array -->
+      <tr *ngFor="let row of data" (click)="onClick(row)" style="cursor: pointer;">
+        <!-- Render each cell based on column configuration -->
+        <td *ngFor="let col of columns">{{ row[col.name] }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

@@ -1,0 +1,95 @@
+<div class="card bg-white">
+  <div class="card-body">
+    <h2>Test Schedule Upload</h2>
+    <p class="text-muted">
+      Check the date format and time carefully. Date should be 'DD/MM/YYYY' and time should be 'hh:mm aa'. If you are
+      using Excel, both date and time must be prefixed with a single quote `'` to be treated as text.
+    </p>
+
+    <div *ngIf="error" class="alert alert-danger">
+      {{ error }}
+    </div>
+
+    <div class="mb-3">
+      <a href="../../../assets/test_schedule.xlsx" class="text-decoration-none">Sample Test Schedule Excel Sheet</a>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-md-12">
+        <app-header-logo 
+          [msg]="'Drop excel file here'" 
+          [header]="''" 
+          [url]="'testschedule'" 
+          [docType]="'test_schedule'" 
+          [img_width]="'200px'"
+          [fileType]="fileType" 
+          [uploadType]="uploadType" 
+          (docError)="ondocError($event)"
+          (docImport)="ondocImport($event)" 
+          [dropZoneId]="'mydropzone_testschedule'">
+        </app-header-logo>
+      </div>
+    </div>
+
+    <div *ngIf="dataAvailable" class="table-responsive mb-3" style="max-height: 600px;">
+      <table class="table table-hover table-bordered table-striped mb-0 bg-white">
+        <thead class="table-light">
+          <tr>
+            <th>Candidate User ID</th>
+            <th>Candidate Exam ID</th>
+            <th>Test Center ID</th>
+            <th>Test Date</th>
+            <th>Test Start Time</th>
+            <th>Exam Duration (in Min)</th>
+            <th>Reporting Duration (in min)</th>
+            <th>Gate Closing</th>
+            <th>Roll No</th>
+            <th>Email Status</th>
+            <th>Error</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let t of testscheduledata" style="cursor:pointer">
+            <td>{{ t.can_userid }}</td>
+            <td>{{ t.can_examid }}</td>
+            <td>{{ t.testcenterid }}</td>
+            <td>{{ t.testdate }}</td>
+            <td>{{ t.teststarttime }}</td>
+            <td>{{ t.examduration }}</td>
+            <td>{{ t.reportingduration }}</td>
+            <td>{{ t.gate_closing }}</td>
+            <td>{{t.roll_number}}</td>
+            <td>{{t.emailStatus}}</td>
+            <td>
+              <span style="color:red" *ngIf="t.error"> {{t.error}}</span>
+             </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div *ngIf="dataAvailable" class="text-center p-2">
+      <h5 class="text-bold">
+        Total {{ dataCount }} records
+        <span *ngIf="errorCount === 0">, Please click on the confirm button to import.</span>
+        <span *ngIf="errorCount > 0">, Total Errors {{ errorCount }}. Fix errors first.</span>
+      </h5>
+      <button 
+        *ngIf="errorCount === 0" 
+        class="btn btn-success btn-md" 
+        type="button" 
+        (click)="onConfirm()">
+        Confirm
+      </button>
+    </div>
+
+    <div class="col-md-6">
+      <ngb-alert *ngIf="successMessage" type="success" (close)="successMessage = null">
+        {{ successMessage }}
+      </ngb-alert>
+      <ngb-alert *ngIf="errorMessage" type="danger" (close)="errorMessage = null">
+        {{ errorMessage }}
+      </ngb-alert>
+    </div>
+  </div>
+</div>

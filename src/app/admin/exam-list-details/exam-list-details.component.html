@@ -1,0 +1,350 @@
+<div class="bg-white">
+  <div class="row" style="margin-bottom: 20px;">
+    <div class="col-md-12">
+      <div class="card">
+        <div class="card-body bg-white">
+          <h2>{{examid=="new" ? 'Add Exam' : 'Edit Exam'}}</h2>
+        </div>
+      </div>
+  
+    </div>
+  </div>
+  
+  <!-- <ngb-nav #nav="ngbNav" [(activeId)]="activeTab" class="nav-pills" orientation="horizontal">
+  
+    <ngb-nav-item id="info">
+      <ng-template ngbNavTitle>General Info</ng-template>
+      <ng-template ngbNavContent>
+        <div class="card space-margin">
+          <h5 class="card-header text-white bg-info ">Exam Info <span style="color:red">*</span></h5>
+          <div class="card-body bg-white">
+            <div class="col-md-12">
+              <div class="col-md-6 mb-4">
+                <label class="mb-3">Exam Name <span style="color:red">*</span></label>
+                <input type="text" placeholder="Please enter the Exam Name" class="form-control bg-white" name="name"
+                  maxlength="50" [(ngModel)]="examDetails.exam_name">
+              </div>
+              <div class="col-md-6">
+                <label class="mb-3">Exam Description <span style="color:red">*</span></label>
+                <textarea class="form-control bg-white" placeholder="Please enter Exam Description" maxlength="100"
+                  [(ngModel)]="examDetails.exam_desc" rows="2"></textarea>
+              </div>
+  
+            </div>
+          </div>
+        </div>
+        <div class="card space-margin">
+          <h5 class="card-header text-white bg-info ">Application Period <span style="color:red">*</span></h5>
+          <div class="card-body bg-white">
+            <div class="col-md-12">
+              <div class="row">
+                <div class="col-md-3" style="margin-top:38px;">
+    
+                  <app-datefield [(data)]="examDetails.app_startdate" [holdFuture]="true"
+                    [placeholder]="'Start Date'"></app-datefield>
+    
+                </div>
+                <div class="col-md-3">
+                  <ngb-timepicker [meridian]="meridian" (ngModelChange)="onAppStartTimeChanged(examDetails.app_starttime)"
+                    [(ngModel)]="examDetails.app_starttime"></ngb-timepicker>
+                </div>
+    
+                <div class="col-md-3" style="margin-top:38px;">
+    
+                  <app-datefield [(data)]="examDetails.app_enddate" [minDate]="examDetails.app_startdate"
+                    [holdFuture]="true" [placeholder]="'End Date'"></app-datefield>
+                </div>
+                <div class="col-md-3">
+                  <ngb-timepicker [meridian]="meridian" (ngModelChange)="onAppEndTimeChanged(examDetails.app_endtime)"
+                    [(ngModel)]="examDetails.app_endtime"></ngb-timepicker>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card space-margin">
+          <h5 class="card-header text-white bg-info">Payment Period <span style="color:red">*</span></h5>
+          <div class="card-body bg-white">
+            <div class="col-md-12">
+              <div class="row">
+                <div class="col-md-3" style="margin-top:38px;">
+    
+    
+                  <app-datefield [(data)]="examDetails.payment_startdate" [holdFuture]="true"
+                    [minDate]="examDetails.app_startdate" [placeholder]="'Start Date'"></app-datefield>
+                </div>
+    
+                <div class="col-md-3">
+                  <ngb-timepicker [meridian]="meridian"
+                    (ngModelChange)="onPaymentStartTimeChanged(examDetails.payment_starttime)"
+                    [(ngModel)]="examDetails.payment_starttime"></ngb-timepicker>
+                </div>
+    
+                <div class="col-md-3" style="margin-top:38px;">
+    
+                  <app-datefield [(data)]="examDetails.payment_enddate" [holdFuture]="true"
+                    [minDate]="examDetails.payment_startdate" [placeholder]="'End Date'"></app-datefield>
+                </div>
+    
+                <div class="col-md-3">
+                  <ngb-timepicker [meridian]="meridian"
+                    (ngModelChange)="onPaymentEndTimeChanged(examDetails.payment_endtime)"
+                    [(ngModel)]="examDetails.payment_endtime"></ngb-timepicker>
+                </div>
+              </div>
+    
+            </div>
+          </div>
+        </div>
+        <div class="card space-margin">
+          <h5 class="card-header text-white bg-info ">Fee Type <span style="color:red">*</span></h5>
+          <div class="card-body bg-white">
+            <div class="col-md-12 ">
+    
+              <div class="form-group form-check">
+                <input type="radio" class="form-check-input" value="categorywise" name="category" id="radio_category"
+                  [(ngModel)]="examDetails.fee_type" id="category_wise">
+                <label class="form-check-label" for="category_wise">Category Wise</label>
+              </div>
+    
+              <div class="form-group form-check">
+                <input type="radio" class="form-check-input" value="examwise" [(ngModel)]="examDetails.fee_type"
+                  id="exam_wise">
+                <label class="form-check-label" for="exam_wise">Exam Wise</label>
+    
+    
+                <input #fee *ngIf="examDetails.fee_type=='examwise'" maxlength="10" type="text"
+                  (keypress)="validateFloatKeyPress(fee.value,$event);" (input)="notCopyPasteSpecialCharAndAlphabet($event)"
+                  class="col-md-2 form-control bg-white" name="fee" [(ngModel)]="examDetails.examwise_fee">
+    
+              </div>
+    
+    
+    
+            </div>
+          </div>
+        </div>
+    
+        <div class="row space-margin">
+          <div class="col-md-3">
+    
+          </div>
+          <div class="col-md-3">
+            <button type="button" class="btn btn-primary" (click)="onSubmit()"><i class="far fa-save"></i>&nbsp;
+              Save</button>
+          </div>
+          <div class="col-md-3">
+            <button type="button" class="btn btn-danger" (click)="onCancel()"><i class="fa fa-window-close"></i>&nbsp;
+              Cancel</button>
+          </div>
+          <div class="col-md-3">
+            <ngb-alert *ngIf="successMessage" type="success" (close)="successMessage = null">{{ successMessage }}
+    
+            </ngb-alert>
+            <ngb-alert *ngIf="errorMessage" type="danger" (close)="errorMessage = null">{{ errorMessage }}
+    
+            </ngb-alert>
+          </div>
+        </div>
+      </ng-template>
+    </ngb-nav-item>
+  
+    <ngb-nav-item id="exam-id" *ngIf="examid !== 'new' && examGenType === 'examwise'">
+      <ng-template ngbNavTitle>Exam Id Generation</ng-template>
+      <ng-template ngbNavContent>
+        <app-examid-defination></app-examid-defination>
+      </ng-template>
+    </ngb-nav-item>
+  
+    <ngb-nav-item id="eligibility" *ngIf="examid !== 'new'">
+      <ng-template ngbNavTitle>Eligibility Info</ng-template>
+      <ng-template ngbNavContent>
+        <app-exam-costinfo [feeType]="examDetails.fee_type"></app-exam-costinfo>
+      </ng-template>
+    </ngb-nav-item>
+  
+  
+    <ngb-nav-item id="app-config" *ngIf="examid !== 'new'">
+      <ng-template ngbNavTitle>Candidate Application Configuration</ng-template>
+      <ng-template ngbNavContent>
+        <app-application-configuration></app-application-configuration>
+      </ng-template>
+    </ngb-nav-item>
+    
+  </ngb-nav> -->
+  
+  
+  <!-- Navigation Buttons -->
+  <div class="btn-group mb-3">
+    <button class="btn btn-outline-primary" (click)="setTab('info')">General Info</button>
+    <button class="btn btn-outline-primary" *ngIf="examid !== 'new' && examid != 'new' && examGenType=='examwise'" (click)="setTab('exam-id')">Exam ID Generation</button>
+    <button class="btn btn-outline-primary" *ngIf="examid != 'new'" (click)="setTab('eligibility')">Eligibility Info</button>
+    <button class="btn btn-outline-primary" *ngIf="examid !== 'new'" (click)="setTab('app-config')">Candidate Application Config</button>
+  </div>
+  
+  
+  <div *ngIf="activeTab === 'info'">
+   
+    Exam Info
+      <div class="card space-margin">
+        <h5 class="card-header text-white bg-info ">Exam Info <span style="color:red">*</span></h5>
+        <div class="card-body bg-white">
+          <div class="col-md-12">
+            <div class="col-md-6 mb-4">
+              <label class="mb-3">Exam Name <span style="color:red">*</span></label>
+              <input type="text" placeholder="Please enter the Exam Name" class="form-control bg-white" name="name"
+                maxlength="50" [(ngModel)]="examDetails.exam_name">
+            </div>
+            <div class="col-md-6">
+              <label class="mb-3">Exam Description <span style="color:red">*</span></label>
+              <textarea class="form-control bg-white" placeholder="Please enter Exam Description" maxlength="100"
+                [(ngModel)]="examDetails.exam_desc" rows="2"></textarea>
+            </div>
+  
+          </div>
+        </div>
+      </div>
+      <div class="card space-margin">
+        <h5 class="card-header text-white bg-info ">Application Period <span style="color:red">*</span></h5>
+        <div class="card-body bg-white">
+          <div class="col-md-12">
+            <div class="row">
+              <div class="col-md-3" style="margin-top:38px;">
+  
+                <app-datefield [(data)]="examDetails.app_startdate" [holdFuture]="true"
+                  [placeholder]="'Start Date'"></app-datefield>
+  
+              </div>
+              <div class="col-md-3 bg-white">
+                <ngb-timepicker [meridian]="meridian" (ngModelChange)="onAppStartTimeChanged(examDetails.app_starttime)" 
+                  [(ngModel)]="examDetails.app_starttime"></ngb-timepicker>
+              </div>
+  
+              <div class="col-md-3" style="margin-top:38px;">
+  
+                <app-datefield [(data)]="examDetails.app_enddate" [minDate]="examDetails.app_startdate"
+                  [holdFuture]="true" [placeholder]="'End Date'"></app-datefield>
+              </div>
+              <div class="col-md-3">
+                <ngb-timepicker [meridian]="meridian" (ngModelChange)="onAppEndTimeChanged(examDetails.app_endtime)" 
+                  [(ngModel)]="examDetails.app_endtime"></ngb-timepicker>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="card space-margin">
+        <h5 class="card-header text-white bg-info">Payment Period <span style="color:red">*</span></h5>
+        <div class="card-body bg-white">
+          <div class="col-md-12">
+            <div class="row">
+              <div class="col-md-3" style="margin-top:38px;">
+  
+  
+                <app-datefield [(data)]="examDetails.payment_startdate" [holdFuture]="true"
+                  [minDate]="examDetails.app_startdate" [placeholder]="'Start Date'"></app-datefield>
+              </div>
+  
+              <div class="col-md-3">
+                <ngb-timepicker [meridian]="meridian"
+                  (ngModelChange)="onPaymentStartTimeChanged(examDetails.payment_starttime)"
+                  [(ngModel)]="examDetails.payment_starttime"></ngb-timepicker>
+              </div>
+  
+              <div class="col-md-3" style="margin-top:38px;">
+  
+                <app-datefield [(data)]="examDetails.payment_enddate" [holdFuture]="true"
+                  [minDate]="examDetails.payment_startdate" [placeholder]="'End Date'"></app-datefield>
+              </div>
+  
+              <div class="col-md-3">
+                <ngb-timepicker [meridian]="meridian"
+                  (ngModelChange)="onPaymentEndTimeChanged(examDetails.payment_endtime)"
+                  [(ngModel)]="examDetails.payment_endtime"></ngb-timepicker>
+              </div>
+            </div>
+  
+          </div>
+        </div>
+      </div>
+      <div class="card space-margin">
+        <h5 class="card-header text-white bg-info ">Fee Type <span style="color:red">*</span></h5>
+        <div class="card-body bg-white">
+          <div class="col-md-12 ">
+  
+            <div class="form-group form-check">
+              <input type="radio"  value="categorywise" name="category" id="radio_category"
+                [(ngModel)]="examDetails.fee_type" id="category_wise">
+              <label class="form-check-label" for="category_wise">Category Wise</label>
+            </div>
+  
+            <div class="form-group form-check">
+              <input type="radio"  value="examwise" [(ngModel)]="examDetails.fee_type"
+                id="exam_wise">
+              <label class="form-check-label" for="exam_wise">Exam Wise</label>
+  
+  
+              <input #fee *ngIf="examDetails.fee_type=='examwise'" maxlength="10" type="text"
+                (keypress)="validateFloatKeyPress(fee.value,$event);" (input)="notCopyPasteSpecialCharAndAlphabet($event)"
+                class="col-md-2 form-control bg-white" name="fee" [(ngModel)]="examDetails.examwise_fee">
+  
+            </div>
+  
+  
+  
+          </div>
+        </div>
+      </div>
+  
+      <div class="row space-margin">
+        <div class="col-md-3">
+  
+        </div>
+        <div class="col-md-3">
+          <button type="button" class="btn btn-primary" (click)="onSubmit()"><i class="far fa-save"></i>&nbsp;
+            Save</button>
+        </div>
+        <div class="col-md-3">
+          <button type="button" class="btn btn-danger" (click)="onCancel()"><i class="fa fa-window-close"></i>&nbsp;
+            Cancel</button>
+        </div>
+        <div class="col-md-3">
+          <ngb-alert *ngIf="successMessage" type="success" (close)="successMessage = null">{{ successMessage }}
+  
+          </ngb-alert>
+          <ngb-alert *ngIf="errorMessage" type="danger" (close)="errorMessage = null">{{ errorMessage }}
+  
+          </ngb-alert>
+        </div>
+      </div>
+   
+  </div>
+  
+  
+  <div *ngIf="activeTab === 'exam-id' && examid != 'new' && examGenType=='examwise'">
+   Exam Id Generation
+   
+      <app-examid-defination></app-examid-defination>
+  
+  </div>
+  
+  <div *ngIf="activeTab === 'eligibility' && examid != 'new'">
+   Eligibility Info
+   
+      <app-exam-costinfo [feeType]="examDetails.fee_type"></app-exam-costinfo>
+   
+  </div>
+  
+  
+  <div *ngIf="activeTab === 'app-config' && examid != 'new'">
+    Candidate Application Configuration
+    
+      <app-application-configuration></app-application-configuration>
+   
+  </div>
+  
+  
+  
+  
+    <app-alert [sender]="sender"></app-alert>
+</div>

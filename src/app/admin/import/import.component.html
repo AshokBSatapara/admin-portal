@@ -1,0 +1,117 @@
+<div class="form-group">
+  <h2 *ngIf="importCode === 'STATE_IMPORT'">Import State</h2>
+  <h2 *ngIf="importCode === 'DISTRICT_IMPORT'">Import District</h2>
+</div>
+
+<div *ngIf="error" class="row text-danger mb-2">
+  <div class="col-md-12">{{ error }}</div>
+</div>
+
+<div class="row mb-2">
+  <div class="col-md-12" *ngIf="importCode === 'DISTRICT_IMPORT'">
+    <a href="../../../assets/District.xlsx">Download District Excel Sheet and upload</a>
+  </div>
+  <div class="col-md-12" *ngIf="importCode === 'STATE_IMPORT'">
+    <a href="../../../assets/state.xlsx">Download State Excel Sheet and upload</a>
+  </div>
+</div>
+
+<div class="row">
+  <div class="col-md-4 text-center">
+    <select class="form-control custom-select bg-white" [(ngModel)]="importCode" (change)="onChange($event)">
+      <option *ngFor="let list of importList" [value]="list.code">{{ list.name }}</option>
+    </select>
+  </div>
+</div>
+
+<!-- Upload Area -->
+<div *ngIf="importCode === 'STATE_IMPORT'" class="row p-3">
+  <div class="col-md-12 bg-white">
+    <app-header-logo
+      [msg]="'Drop excel file here'"
+      [header]="''"
+      [url]="'state_import'"
+      [docType]="'state_import'"
+      [img_width]="'200px'"
+      [fileType]="fileType"
+      [uploadType]="uploadType"
+      (docError)="ondocError($event)"
+      (docImport)="ondocImport($event)"
+      [dropZoneId]="'mydropzone_state_import'">
+    </app-header-logo>
+  </div>
+</div>
+
+<div *ngIf="importCode === 'DISTRICT_IMPORT'" class="row p-3">
+  <div class="col-md-12 bg-white">
+    <app-header-logo
+      [msg]="'Drop excel file here'"
+      [header]="''"
+      [url]="'district_import'"
+      [docType]="'district_import'"
+      [img_width]="'200px'"
+      [fileType]="fileType"
+      [uploadType]="uploadType"
+      (docError)="ondocError($event)"
+      (docImport)="ondocImport($event)"
+      [dropZoneId]="'mydropzone_district_import'">
+    </app-header-logo>
+  </div>
+</div>
+
+<!-- Data Table for Imported Data -->
+<div *ngIf="dataAvailable && importCode === 'STATE_IMPORT'" class="row overflow-auto" style="height: 300px;">
+  <div class="col-md-12">
+    <table class="table table-hover table-bordered table-striped mb-0 bg-white">
+      <thead class="table-light">
+        <tr>
+          <th>Country</th>
+          <th>Country Code</th>
+          <th>State</th>
+          <th>State Code</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of importdata" style="cursor: pointer;">
+          <td>{{ t.country }}</td>
+          <td>{{ t.country_code }}</td>
+          <td>{{ t.state }}</td>
+          <td>{{ t.state_code }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div *ngIf="dataAvailable && importCode === 'DISTRICT_IMPORT'" class="row overflow-auto" style="height: 300px;">
+  <div class="col-md-12">
+    <table class="table table-hover table-bordered table-striped mb-0 bg-white">
+      <thead class="table-light">
+        <tr>
+          <th>State</th>
+          <th>District</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let t of importdata" style="cursor: pointer;">
+          <td>{{ t.state }}</td>
+          <td>{{ t.district }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Confirmation Section -->
+<div *ngIf="dataAvailable" class="row p-2 text-center">
+  <div class="col-md-12 text-success font-weight-bold">
+    <h5>Total {{ dataCount }} records. Please click on Confirm to import.</h5>
+    <button class="btn btn-success" type="button" (click)="onConfirm()">Confirm</button>
+  </div>
+</div>
+
+<!-- Alerts for Success/Error Messages -->
+<div class="col-md-6">
+  <ngb-alert *ngIf="successMessage" type="success" (close)="successMessage = null">{{ successMessage }}</ngb-alert>
+  <ngb-alert *ngIf="errorMessage" type="danger" (close)="errorMessage = null">{{ errorMessage }}</ngb-alert>
+</div>

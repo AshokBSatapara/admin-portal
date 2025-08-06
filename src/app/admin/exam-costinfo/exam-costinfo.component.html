@@ -1,0 +1,62 @@
+<div class="form-group"  >
+  <div style="font-size: small;margin-top: 10px;">
+    <button class="btn btn-success btn-md" type="button" (click)="addcCostInfo()">
+      <i class="fa fa-plus"></i> Add Eligibility Info
+    </button>
+  </div>
+</div>
+
+<div class="row" style="font-size: small;margin-top: 10px;">
+ 
+  <div class="col-md-12">
+   
+    <table class="table table-hover table-outline mb-0 bg-white"  >
+     
+      <thead class="table-light">
+       
+        <tr>
+          <th>Category</th>
+          <th>Gender</th>
+
+          <th>Other Category</th>
+          <!-- <th>Location</th> -->
+
+          <th>Minimum Qualification</th>
+          <th>Work Exp.</th>
+          <th>Age Limit</th>
+          <th>PWD</th>
+          <th>Price</th>
+          <th style="text-align:right;">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of examCostInfo;" style="cursor:pointer">
+       
+          <td>{{s.category.name}}</td>
+          <td>{{s.gender.name}}</td>
+  
+          <td>{{s.misc_criteria.name}}</td>
+          <!-- <td>{{s.locationObj.name}}</td>       -->
+  
+          <td>{{s.minqualification.name}}</td>
+          <td>{{s.minworkexp}}</td>
+          <td>{{s.agelimit}}</td>
+          <td>{{s.ispwd}}</td>
+          <td>{{s.price}}</td>
+  
+          <td class="text-end">
+            
+            <button type="button" title="Edit" (click)="onEdit(s._id)" class="btn btn-primary btn-sm me-2" style="background-color: #4473da;"><i
+                class="fa fa-edit"></i></button>
+            <button type="button" (click)="onDelete(s._id)" title="Delete" class="btn btn-danger btn-sm me-2" style="background-color: #db2a0b;"><i
+                class="fa fa-trash"></i></button>
+            <span class="pull-right"></span>
+          </td>
+       
+       
+      </tr>
+      </tbody>
+   
+    </table>
+  </div>
+</div>

@@ -1,0 +1,77 @@
+<div class="app d-flex flex-row align-items-center space-margin">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card-group border border-primary">
+          <div class="card p-4">
+            <div class="card-body bg-white">
+              <h3 class="mb-4">Login</h3>
+
+              <div class="mb-3">
+                <label for="username" class="form-label">Email/Username <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="fas fa-user"></i></span>
+                  <input type="text" [(ngModel)]="username" id="username" name="username" class="form-control  bg-white" placeholder="Enter your email/username">
+                </div>
+              </div>
+
+              <div class="mb-3">
+                <label for="password" class="form-label">Password <span class="text-danger">*</span></label>
+                <div class="input-group">
+                  <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                  <input type="password" [(ngModel)]="password" id="password" name="password" class="form-control  bg-white" placeholder="Enter your password">
+                </div>
+              </div>
+
+              <div class="mb-4">
+                <re-captcha *ngIf="siteKey" (resolved)="captchaResolved($event)" class="re-captcha-mobile"
+                  siteKey="{{siteKey}}"></re-captcha>
+                <div class="help-block text-danger" *ngIf="error">
+                  {{error}}
+                </div>
+              </div>
+
+              <div class="row">
+                <div class="col-6">
+                  <button type="submit" class="btn btn-primary px-4" (click)="onLoginSubmit()">Login</button>
+                </div>
+                <div class="col-6 text-end">
+                  <button class="btn btn-link" type="button" (click)="onForgotpass()">Forgot password?</button>
+                </div>
+              </div>
+
+              <!-- OTP Section -->
+              <div class="mt-4" *ngIf="otp_required">
+                <h5>OTP has been sent to your email/phone.</h5>
+                <p>If you haven't received the OTP, please check your spam folder.</p>
+                <label for="otp" class="form-label">Enter OTP</label>
+                <input type="text" [(ngModel)]="otp" id="otp" name="otp" class="form-control" placeholder="Enter OTP">
+                
+                <div class="help-block text-danger" *ngIf="errorm">{{ errorm }}</div>
+
+                <div class="mt-3">
+                  <button class="btn btn-info" (click)="onOTPSubmit()">Validate</button>
+                  <button *ngIf="isOtpExpired" class="btn btn-secondary ms-2" (click)="onOTPResend()">Resend OTP</button>
+                </div>
+              </div>
+
+              <div *ngIf="isOtpExpired" class="mt-3">
+                <button class="btn btn-primary" (click)="onOTPResend()">Resend OTP</button>
+                <div class="help-block text-danger mt-2" *ngIf="error">{{ error }}</div>
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Admin Portal Info Card -->
+          <div class="card bg-primary text-white text-center py-5 d-md-down-none">
+            <div class="card-body p-5">
+              <h2>Admin Portal</h2>
+              <p>Welcome to the Admin Portal. Please login to continue.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

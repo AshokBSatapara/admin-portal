@@ -1,0 +1,91 @@
+<div class="form-group mb-4">
+  <div>
+    <h2>Language Configuration</h2>
+    <p class="text-muted">Codes will be automatically converted to lowercase.</p>
+  </div>
+</div>
+
+<div class="form-group mb-4">
+  <div>
+    <button class="btn btn-success btn-md" type="button" (click)="open(content, {})">
+      <i class="fas fa-plus"></i> Add Language
+    </button>
+  </div>
+</div>
+
+<!-- Modal Template for Adding/Editing Language -->
+<ng-template #content let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title">{{currentLanguage._id ? 'Edit Language' : 'Add Language'}}</h4>
+    <button type="button" class="btn-close" (click)="modal.dismiss('Cross click')" aria-label="Close"></button>
+  </div>
+  
+  <div class="modal-body">
+    <div *ngIf="error">
+      <div class="alert alert-danger" role="alert">
+        {{ error }}
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-md-12">
+        <label for="languageCode">Language Code <span class="text-danger">*</span></label>
+        <input type="text" id="languageCode" maxlength="15" placeholder="Enter Language Code"
+               class="form-control bg-white" [(ngModel)]="currentLanguage.code"
+               (input)="notCopyPasteSpecialCharAndNum($event)" (keypress)="isChar($event)" aria-label="Language Code">
+      </div>
+    </div>
+
+    <div class="row mb-3">
+      <div class="col-md-12">
+        <label for="languageName">Language Name <span class="text-danger">*</span></label>
+        <input type="text" id="languageName" maxlength="15" placeholder="Enter Language Name"
+               class="form-control bg-white" [(ngModel)]="currentLanguage.name"
+               (input)="notCopyPasteSpecialCharAndNum($event)" (keypress)="isChar($event)" aria-label="Language Name">
+      </div>
+    </div>
+  </div>
+  
+  <div class="modal-footer">
+    <button type="button" class="btn btn-primary" (click)="onSave()">
+      <i class="fas fa-save"></i>&nbsp;Save
+    </button>
+    <button type="button" class="btn btn-secondary" (click)="modal.close('Save click')">
+      <i class="fas fa-times"></i>&nbsp;Close
+    </button>
+  </div>
+</ng-template>
+
+<!-- Language List Table -->
+<div class="row mt-4">
+  <div class="col-md-12">
+    <table class="table table-hover table-bordered table-striped mb-0 ">
+      <thead class="table-light" >
+        <tr  >
+          <th>Language Code</th>
+          <th>Language Name</th>
+          <th class="text-end">Action</th>
+        </tr>
+      </thead>
+      <tbody >
+        <tr *ngFor="let s of languages;" class="cursor-pointer">
+          <td> {{ s.code }}</td>
+          <td>{{ s.name }}</td>
+          <td class="text-end">
+            <button class="btn btn-primary btn-sm" (click)="open(content, s)" title="Edit" aria-label="Edit Language">
+              <i class="fas fa-edit"></i>
+            </button>
+            &nbsp;
+            <button class="btn btn-danger btn-sm" (click)="deleteLanguage(s)" title="Delete" aria-label="Delete Language">
+              <i class="fas fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="row p-2">
+  <app-alert [sender]="sender"></app-alert>
+</div>

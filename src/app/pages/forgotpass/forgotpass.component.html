@@ -1,0 +1,99 @@
+<div class="app d-flex flex-row align-items-center space-margin">
+  <div class="container">
+    <div class="row justify-content-center">
+      <div class="col-md-8">
+        <div class="card-group">
+          <div class="card p-4">
+            <!-- Conditional sections based on OTP -->
+            <div *ngIf="!otp_required">
+              <div class="card p-4 border-0">
+                <div *ngIf="!isValid">
+                  <h3>{{label_text}}</h3>
+
+                  
+                  <div *ngIf="error">
+                    <label class="text-danger">{{error}}</label>
+                  </div>
+
+                  <div class="text-success" *ngIf="error1">{{error1}}</div>
+
+                  <div class="mb-3">
+                    <label for="username" class="form-label">Please enter Email/Phone <span class="text-danger">*</span></label>
+                    <input type="text" [(ngModel)]="username" id="username" name="username" class="form-control bg-white" placeholder="Email or Phone">
+                  </div>
+
+                  <div class="mb-3">
+                    <re-captcha *ngIf="siteKey" (resolved)="captchaResolved($event)" class="re-captcha-mobile" siteKey="{{siteKey}}"></re-captcha>
+                  </div>
+
+                  <div class="row">
+                    <div class="col-6">
+                      <button type="submit" class="btn btn-info px-4" (click)="onSubmitClick()">Submit</button>
+                    </div>
+                    <div class="col-6 text-end">
+                      <button class="btn btn-link px-0" type="button" (click)="onBackToLogin()">Back to Login</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Reset password section -->
+                <div *ngIf="isValid && !success_message">
+                  <h3>Forgot Password</h3>
+                  <div class="mb-3">
+                    <label for="password" class="form-label">Enter New Password <span class="text-danger">*</span></label>
+                    <input type="password" [(ngModel)]="password" id="password" name="password" class="form-control" placeholder="New Password">
+                  </div>
+
+                  <div class="mb-3">
+                    <label for="confirm_password" class="form-label">Confirm Password <span class="text-danger">*</span></label>
+                    <input type="password" [(ngModel)]="confirm_password" id="confirm_password" name="confirm_password" class="form-control" placeholder="Confirm Password">
+                  </div>
+
+                  <div class="text-danger" *ngIf="error">{{error}}</div>
+
+                  <div class="row">
+                    <div class="col-12">
+                      <button type="submit" class="btn btn-info px-4" (click)="onResetClick()">Reset Password</button>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Success message after password reset -->
+                <div class="text-success" *ngIf="success_message">
+                  <h4>{{success_message}}</h4>
+                  <button class="btn btn-link px-0" type="button" (click)="onLoginClick()">
+                    <h4>Login Now</h4>
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- OTP section -->
+            <div *ngIf="otp_required">
+              <div class="card border-0">
+                <div>
+                  <div class="mb-3" *ngIf="!success_message">
+                    <label class="form-label">OTP has been sent to your email/phone. If you haven't received it, check your spam folder.</label>
+                    <input type="text" [(ngModel)]="otp" id="otp" name="otp" class="form-control mb-3" placeholder="Enter OTP">
+                    <button type="submit" class="btn btn-info mb-3" (click)="onOTPSubmit()">Validate</button>
+                    <button class="btn btn-secondary mb-3" (click)="onOTPResend()">Resend OTP</button>
+                  </div>
+
+                  <div class="text-danger" *ngIf="otp_error">{{otp_error}}</div>
+                  <div class="text-success" *ngIf="success_message">{{success_message}}</div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Admin Portal Info Section -->
+          <div class="card text-white py-5 bg-primary d-md-down-none" style="width: 44%;">
+            <div class="card-body text-center p-5">
+              <h2>Admin Portal</h2>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>

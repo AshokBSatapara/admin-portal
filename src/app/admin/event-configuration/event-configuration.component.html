@@ -1,0 +1,86 @@
+<div class="form-group">
+  <h2>Event Configuration ({{ eventCount }})</h2>
+</div>
+
+<!-- <div class="form-group">
+  <button class="btn btn-success btn-md" type="button" data-toggle="modal" (click)="open(content, {})">
+    <i class="fa fa-plus"></i> Add Event
+  </button>
+</div> -->
+
+<!-- Modal Template for Add/Edit Event -->
+<ng-template #content let-modal>
+  <div class="modal-header">
+    <h4 class="modal-title">{{ event._id ? 'Edit Event' : 'Add Event' }}</h4>
+    <button type="button" class="close" (click)="modal.dismiss('Cross click')" aria-label="Close">
+      <span aria-hidden="true">&times;</span>
+    </button>
+  </div>
+  <div class="modal-body">
+    <div *ngIf="error" class="text-danger">
+      <label>{{ error }}</label>
+    </div>
+    <div class="form-group">
+      <label for="eventcode">Event Code <span class="text-danger">*</span></label>
+      <input
+        type="text"
+        id="eventcode"
+        [(ngModel)]="event.code"
+        class="form-control"
+        placeholder="Enter Event Code"
+        aria-label="Event Code"
+      />
+    </div>
+    <div class="form-group">
+      <label for="eventname">Event Name <span class="text-danger">*</span></label>
+      <input
+        type="text"
+        id="eventname"
+        [(ngModel)]="event.name"
+        class="form-control"
+        placeholder="Enter Event Name"
+        aria-label="Event Name"
+      />
+    </div>
+    <div class="modal-footer">
+      <button type="button" class="btn btn-primary" (click)="onSave()">
+        <i class="far fa-save"></i> Save
+      </button>
+      <button type="button" class="btn btn-secondary" (click)="modal.close('Save click')">
+        <i class="fa fa-window-close"></i> Close
+      </button>
+    </div>
+  </div>
+</ng-template>
+
+<!-- Event Table -->
+<div class="row">
+  <div class="col-md-12">
+    <table class="table table-hover table-bordered table-striped mb-0 bg-white">
+      <thead class="thead-light"> 
+        <tr>
+          <th>Event Code</th>
+          <th>Event Name</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let s of events" (click)="open(content, s)" style="cursor: pointer;">
+          <td>{{ s.code }}</td>
+          <td><a [routerLink]="['/admin/email-sms', s._id]">{{ s.name }}</a></td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<!-- Pagination -->
+<div *ngIf="eventCount > pageSize" class="row">
+  <div class="col-md-12">
+    <app-pagination
+      [(currentPage)]="currentPage"
+      [pageSize]="pageSize"
+      [totalRecords]="eventCount"
+      (pageChanged)="fetchUserData($event)"
+    ></app-pagination>
+  </div>
+</div>

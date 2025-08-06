@@ -1,0 +1,89 @@
+<div class="card bg-white">
+  <div class="card-body">
+    <h2>Test Schedule Upload</h2>
+
+    <div class="row mb-3">
+      <div class="col-md-4">
+        <app-search [filter]="filter" (search)="searchTestschedule()"></app-search>
+      </div>
+      <div class="col-md-6 text-end">
+        <button class="btn btn-success me-3" type="button" (click)="uploadCsrc()">
+          <i class="fas fa-upload"></i> Upload
+        </button>
+        <button class="btn btn-danger" type="button" (click)="onDelete()">
+          <i class="fa fa-trash"></i> Delete All
+        </button>
+      </div>
+    </div>
+
+    <div *ngIf="!testschedule || testschedule.length === 0" class="alert alert-warning" role="alert">
+      No test schedule upload data found
+    </div>
+    
+
+    <div *ngIf="testscheduleCount || sentCount" class="d-flex mb-3">
+      <div class="me-4">
+        <h4 class="text-secondary">
+          Total: <span class="badge bg-primary">{{ testscheduleCount || 0 }}</span>
+        </h4>
+      </div>
+    
+      <div *ngIf="sentCount != null" class="me-4">
+        <h4 class="text-secondary">
+          Total Sent: <span class="badge bg-primary">{{ sentCount || 0 }}</span>
+        </h4>
+      </div>
+    
+      <div *ngIf="testscheduleCount != null && sentCount != null">
+        <h4 class="text-secondary">
+          Total Pending: <span class="badge bg-primary">{{ (testscheduleCount - sentCount) || 0 }}</span>
+        </h4>
+      </div>
+    </div>
+    
+
+    <div class="table-responsive" *ngIf="testscheduleCount">
+      <table class="table table-hover table-bordered table-striped mb-0 bg-white">
+        <thead class="table-light">
+          <tr>
+            <th>Candidate User ID</th>
+            <th>Candidate Exam ID</th>
+            <th>Test Center ID</th>
+            <th>Test Date</th>
+            <th>Test Start Time</th>
+            <th>Exam Duration (in Min)</th>
+            <th>Reporting Duration (in Min)</th>
+            <th>Gate Closing</th>
+            <th>Roll Number</th>
+            <th>Email Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr *ngFor="let t of testschedule" style="cursor:pointer" (click)="onClick(t._id)">
+            <td>{{ t.can_userid }}</td>
+            <td>{{ t.can_examid }}</td>
+            <td>{{ t.testcenterid }}</td>
+            <td>{{ t.testdate }}</td>
+            <td>{{ t.teststarttime }}</td>
+            <td>{{ t.examduration }}</td>
+            <td>{{ t.reportingduration }}</td>
+            <td>{{ t.gate_closing }}</td>
+            <td>{{ t.roll_number }}</td>
+            <td><a>{{t.emailStatus}}</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div class="mt-3" *ngIf="testscheduleCount >= 25">
+      <app-pagination
+        [(currentPage)]="currentPage"
+        [pageSize]="pageSize"
+        [totalRecords]="testscheduleCount"
+        (pageChanged)="fetchExamData($event)">
+      </app-pagination>
+    </div>
+  </div>
+</div>
+
+<app-alert [sender]="sender"></app-alert>

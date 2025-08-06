@@ -1,0 +1,40 @@
+<div class="table-responsive scroll-auto-y">
+  <table class="table table-hover table-bordered table-striped mb-0 bg-white">
+    <thead class="table-light">
+      <tr>
+        <th scope="col">#</th>
+        <th scope="col" sortable="name" (sort)="onSort($event)">Candidate Status</th>
+        <th scope="col" sortable="area" (sort)="onSort($event)">Count</th>
+      </tr>
+    </thead>
+    <tbody>
+      <!-- Row 1: Registered Candidates -->
+      <tr>
+        <td>1</td>
+        <td>Number of Candidate Registered on Portal</td>
+        <td>{{ totalcount || 0 }}</td>
+      </tr>
+
+      <!-- Row 2: Pending Applications -->
+      <tr>
+        <td>2</td>
+        <td>Number of Candidate Application Form Pending</td>
+        <td>{{ totalcount > 0 ? totalcount - totalSubmitted : 0 }}</td>
+      </tr>
+
+      <!-- Row 3: Submitted Applications -->
+      <tr>
+        <td>3</td>
+        <td>Number of Candidate Application Form Submitted</td>
+        <td>{{ totalSubmitted || 0 }}</td>
+      </tr>
+
+      <!-- Dynamic Rows for Payment Data -->
+      <tr *ngFor="let d of paymentData; let i = index">
+        <td>{{ i + 4 }}</td>
+        <td>Number of Candidate Application ({{ d.name }})</td>
+        <td>{{ d.count || 0 }}</td>
+      </tr>
+    </tbody>
+  </table>
+</div>

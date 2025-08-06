@@ -1,0 +1,169 @@
+<div class="card bg-white">
+  <div class="card-body">
+    <h1>Test Center</h1>
+
+    <!-- Test Center Details Form -->
+    <div class="row row-spacing">
+      <div class="col-md-6">
+        <div class="form-group">
+          <label for="testCenterName">Test Center Name <span class="text-danger">*</span></label>
+          <input 
+            id="testCenterName" 
+            type="text" 
+            [(ngModel)]="testLocation.name" 
+            class="form-control bg-white"
+            placeholder="Enter the Test Center Name">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group">
+          <label for="testCenterId">Test Center ID <span class="text-danger">*</span></label>
+          <input 
+            id="testCenterId" 
+            type="text" 
+            maxlength="25"
+            placeholder="Enter the Test Center ID" 
+            (keypress)="isNotAlphabet($event)" 
+            [(ngModel)]="testLocation.testcenterid" 
+            class="form-control bg-white">
+        </div>
+      </div>
+    </div>
+
+    <div class="row row-spacing">
+      <div class="col-md-6">
+        <div class="form-group">
+          <label for="seatingCapacity">Test Center Seating Capacity <span class="text-danger">*</span></label>
+          <input 
+            id="seatingCapacity" 
+            type="text" 
+            maxlength="3" 
+            placeholder="Enter the Seating Capacity" 
+            [(ngModel)]="testLocation.testcentercapacity" 
+            class="form-control bg-white" 
+            (keypress)="isNumber($event)">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group">
+          <label for="bookedSeating">Booked Seating Capacity <span class="text-danger">*</span></label>
+          <input 
+            id="bookedSeating" 
+            type="text" 
+            maxlength="3" 
+            placeholder="Enter the Booked Seating Capacity" 
+            [(ngModel)]="testLocation.bookedseatingcapacity" 
+            class="form-control bg-white" 
+            (keypress)="isNumber($event)">
+        </div>
+      </div>
+    </div>
+
+    <div class="row row-spacing">
+      <div class="col-md-6">
+        <div class="form-group">
+          <label for="bufferCapacity">Buffer Capacity <span class="text-danger">*</span></label>
+          <input 
+            id="bufferCapacity" 
+            type="number" 
+            placeholder="Enter the Buffer Capacity" 
+            [(ngModel)]="testLocation.buffercapacity" 
+            class="form-control bg-white" 
+            (keypress)="isNumber($event)">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group">
+          <label for="contactNumber">Test Center Contact Number <span class="text-danger">*</span></label>
+          <input 
+            id="contactNumber" 
+            type="text" 
+            maxlength="10" 
+            placeholder="Enter the Contact Number" 
+            [(ngModel)]="testLocation.contactnumber" 
+            class="form-control bg-white" 
+            (keypress)="isNumber($event)">
+        </div>
+      </div>
+    </div>
+
+    <div class="row row-spacing">
+      <div class="col-md-6">
+        <div class="form-group">
+          <label for="city">Test Center City <span class="text-danger">*</span></label>
+          <input 
+            id="city" 
+            type="text" 
+            maxlength="15" 
+            placeholder="Enter the City" 
+            (input)="isNotCopyPasteNumAndSpecialChar($event)" 
+            [(ngModel)]="testLocation.city" 
+            class="form-control bg-white">
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="form-group">
+          <label for="state">Test Center State <span class="text-danger">*</span></label>
+          <select 
+            id="state" 
+            class="custom-select form-control bg-white" 
+            [(ngModel)]="testLocation.state">
+            <option [ngValue]="''" disabled selected>Select Test Center State</option>
+            <option *ngFor="let t of stateResult" [ngValue]="t">{{ t }}</option>
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="row row-spacing">
+      <div class="col-md-12">
+        <div class="form-group">
+          <label for="address">Address <span class="text-danger">*</span></label>
+          <input 
+            id="address" 
+            type="text" 
+            placeholder="Enter the Address" 
+            [(ngModel)]="testLocation.address" 
+            class="form-control bg-white">
+        </div>
+      </div>
+    </div>
+
+    <!-- Action Buttons -->
+    <div class="row row-spacing">
+      <div class="col-md-2">
+
+      </div>
+      <div class="col-md-3">
+        <button 
+          type="button" 
+          class="btn btn-primary mr-3" 
+          (click)="onSave()">
+          <i class="far fa-save"></i> &nbsp; Save
+        </button>
+        </div>
+        <div class="col-md-3">
+        <button 
+          type="button" 
+          class="btn btn-secondary mr-3" 
+          (click)="onClose()">
+          <i class="fas fa-arrow-circle-left"></i> &nbsp; Back
+        </button>
+       
+      </div>
+
+      <div class="col-md-3">
+        <button 
+        *ngIf="centerid !== 'new'" 
+        type="button" 
+        class="btn btn-danger float-right" 
+        (click)="onDelete()">
+        <i class="fa fa-trash"></i> &nbsp; Delete
+      </button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Alert Component -->
+<app-alert [sender]="sender"></app-alert>

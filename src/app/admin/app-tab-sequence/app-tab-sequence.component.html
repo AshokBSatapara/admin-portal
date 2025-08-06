@@ -1,0 +1,131 @@
+<div class="row space-margin">
+  <div class="col-md-12">
+    <h3>Aplication Tab Management</h3>
+  </div>
+  <div class="col-md-12">
+    <div class="card bg-white">
+      <div class="card-body">
+
+
+
+        <table class="table table-hover table-bordered table-striped mb-0 bg-white">
+          <thead class="table-light">
+            <tr>
+              <th scope="col">Tab Name</th>
+              <th scope="col">Display Tab Name</th>
+              <th scope="col">Active</th>
+              <th scope="col" colspan="2">Sequence</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let tab of tabs">
+              <td class="bg-white">{{tab.name}}</td>
+              <td class="bg-white"> {{tab.display}}</td>
+              <td class="bg-white">
+                <label>&nbsp;&nbsp;&nbsp;</label>
+                <input type="checkbox" [(ngModel)]="tab.active" (ngModelChange)="onCheckChange(tab)"
+                  class="bg-white">
+              </td>
+              <td>
+                <button class="btn btn-success" *ngIf="tab.sequence > 1" (click)="moveUp(tab)"><i
+                    class="fa fa-angle-double-up"></i></button>
+
+              </td>
+              <td>
+                <button class="btn btn-danger" *ngIf="tab.sequence > 0" (click)="moveDown(tab)"><i
+                    class="fa fa-angle-double-down"></i></button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div class="card space-margin  bg-white">
+  <div class="card-body">
+    <div class="row p-2">
+
+      <div class="col-md-3">
+        <label class="form-check-label">
+          <input type="radio" class="form-check-custom" [(ngModel)]="setting.selection" value="single"
+            name="singleselect ">&nbsp; Single Post Selection
+        </label>
+      </div>
+      <div class="col-md-3 ">
+        <label class="form-check-label">
+          <input type="radio" class="form-check-custom" [(ngModel)]="setting.selection" value="multi"
+            name="singleselect">&nbsp; Multi Post Selection
+        </label>
+      </div>
+    </div>
+      <div class="row p-1">
+        <div class="col-md-1">
+          <button type="submit" class="btn btn-primary" (click)="onSave()">Save</button>
+        </div>
+      </div>
+      <div class="row p-1">
+        <ngb-alert *ngIf="successMessage" type="success" (close)="successMessage = null">{{ successMessage }}
+
+        </ngb-alert>
+        <ngb-alert *ngIf="errorMessage" type="danger" (close)="errorMessage = null">{{ errorMessage }}
+
+        </ngb-alert>
+      </div>
+    
+  </div>
+</div>
+
+
+<div class="card space-margin">
+  <div class="card-body bg-white">
+    <div class="row" style="text-align: center; color: green;">
+      <h5>Set First Time Registration Start & End Date and Time</h5>
+    </div>
+    <div class="row">
+      <div class="col-md-3" style="margin-top:38px;">  
+                                              
+        <app-datefield [(data)]="regDetails.reg_startdate"   
+        [holdFuture]="true" [placeholder]="'Start Date'"></app-datefield>
+    </div>
+
+     <div class="col-md-3">
+            <ngb-timepicker [meridian]="meridian" (ngModelChange)="onAppStartTimeChanged(regDetails.reg_starttime)" 
+            [(ngModel)]="regDetails.reg_starttime"></ngb-timepicker>
+    </div>
+
+    <div class="col-md-3"style="margin-top:38px;">
+                             
+      <app-datefield [(data)]="regDetails.reg_enddate"  
+        [minDate]="regDetails.reg_enddate" 
+        [holdFuture]="true"
+        [placeholder]="'End Date'"></app-datefield>
+  </div>
+   <div class="col-md-3">
+          <ngb-timepicker 
+          [meridian]="meridian" 
+          (ngModelChange)="onAppEndTimeChanged(regDetails.reg_endtime)" 
+          [(ngModel)]="regDetails.reg_endtime"></ngb-timepicker>
+   </div>
+
+    </div>
+
+      <div class="row p-1">
+        <div class="col-md-1">
+          <button type="submit" class="btn btn-primary" (click)="saveRegDate()">Save</button>
+        </div>
+      </div>
+
+      <div class="row p-1">
+        <ngb-alert *ngIf="successMessage1" type="success" (close)="successMessage1 = null">{{ successMessage1 }}
+
+        </ngb-alert>
+        <ngb-alert *ngIf="errorMessage1" type="danger" (close)="errorMessage1 = null">{{ errorMessage1 }}
+
+        </ngb-alert>
+      </div>
+    
+  </div>
+</div>

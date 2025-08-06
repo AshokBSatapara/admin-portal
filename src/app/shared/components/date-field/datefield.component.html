@@ -1,0 +1,20 @@
+<div class="input-group">
+
+    <input type="text" placeholder="{{placeholder}}" class="form-control bg-white" 
+    #df="bsDatepicker"
+    [(ngModel)]="data" 
+    (ngModelChange)="onModelChange($event)" 
+    [bsConfig]="bsConfig"
+    [maxDate]="maxDate"
+    [minDate]="minDate"
+    bsDatepicker>
+
+    <div class="input-group-append">
+        <!-- <button class="btn btn-outline-secondary bi bi-calendar3" (click)="d.toggle()" type="button"></button> -->
+        <button class="btn btn-primary fas fa-calendar-alt"  (click)="df.toggle()"
+            type="button">
+        </button>
+    </div>
+</div>
+
+

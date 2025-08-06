@@ -1,0 +1,101 @@
+<div class="form-group">
+  <h2>Users</h2>
+</div>
+
+<div class="form-group mb-3">
+  <div class="row">
+    <div class="col-md-3">
+      <button class="btn btn-success btn-md" type="button" (click)="onAddUsers()">
+        <i class="fa fa-plus"></i> Add User
+      </button>
+    </div>
+  </div>
+
+  <div class="row space-margin">
+    <div class="col-md-4">
+      <input
+        type="search"
+        id="search"
+        class="form-control bg-white"
+        [(ngModel)]="filter.key"
+        placeholder="Search"
+        aria-label="Search Users"
+      />
+    </div>
+
+    <div class="col-md-4">
+      <div class="form-check">
+        <input
+          type="checkbox"
+          [(ngModel)]="filter.locked"
+          class="app-hall-ticket-generationbg-white"
+          id="lockedCheckbox"
+        />
+        <label class="form-check-label" for="lockedCheckbox">Locked</label>
+      </div>
+    </div>
+
+    <div class="col-md-4">
+      <button class="btn btn-success" (click)="getUserList()">Search</button>
+    </div>
+  </div>
+</div>
+
+<!-- <div class="row mb-3">
+  <div class="col-md-12">
+    Total Users: {{ userCount }}
+  </div>
+</div> -->
+
+<div *ngIf="userCount" class="mb-3">
+  <h4 class="text-secondary">
+    Total: <span class="badge bg-primary">{{ userCount || 0 }}</span>
+  </h4>
+</div>
+
+<div class="row mb-4">
+  <div class="col-md-12">
+    <table class="table table-hover table-bordered table-striped mb-0 bg-white">
+      <thead class="table-light">
+        <tr>
+          <th>Email</th>
+          <th>Phone</th>
+          <th>User Type</th>
+          <th>Role</th>
+          <th>Status</th>
+          <th>Locked</th>
+          <th style="text-align: right;">Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let u of userlist;" style="cursor: pointer;">
+          <td>{{ u.email }}</td>
+          <td>{{ u.phone }}</td>
+          <td>{{ u.usertype }}</td>
+          <td>{{ u.role ? u.role.name : 'N/A' }}</td>
+          <td>{{ u.deleted ? 'Deleted' : 'Active' }}</td>
+          <td>{{ u.locked ? 'Yes' : 'No' }}</td>
+          <td style="text-align: right">
+            <button type="button" (click)="open(u)" [ngbTooltip]="'Edit'" title="Edit" class="btn btn-primary btn-sm me-1">
+              <i class="fa fa-edit"></i>
+            </button>
+            <button type="button" (click)="deleteUserList(u)" [ngbTooltip]="'Delete'" title="Delete" class="btn btn-danger btn-sm">
+              <i class="fa fa-trash"></i>
+            </button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<div class="row" *ngIf="userCount >= 25">
+  <div class="col-md-12">
+    <app-pagination
+      [(currentPage)]="currentPage"
+      [pageSize]="pageSize"
+      [totalRecords]="userCount"
+      (pageChanged)="fetchUserData($event)">
+    </app-pagination>
+  </div>
+</div>

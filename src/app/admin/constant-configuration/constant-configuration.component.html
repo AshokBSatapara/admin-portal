@@ -1,0 +1,227 @@
+<div class="row">
+  <div class="col-md-6">
+    <div class="card p-6">
+      <div class="card-body bg-white">
+        <div class="form-group">
+          <button class="btn btn-success btn-md" type="button" data-toggle="modal" (click)="openConstant(content, {})">
+            <i class="fa fa-plus"></i> Add Constant
+          </button>
+          <div class="input-group sapce-margin mb-3">
+            <!-- <app-search [(ngModel)]="search"  (search)="searchConstant()"></app-search> -->
+            <input type="text" class="form-control bg-white" [(ngModel)]="search" placeholder="Search...">
+            <div class="input-group-append">
+              <button class="btn btn-secondary" type="button" (click)="searchConstant()">
+                <i class="fa fa-search"></i>
+              </button>
+            </div>
+          </div>
+
+          <div *ngIf="constantResult.length" class="mb-3">
+            <h4 class="text-secondary">
+              Total: <span class="badge bg-secondary">{{ constantResult.length || 0 }}</span>
+            </h4>
+          </div>
+
+          <ng-template #content let-modal>
+            <div class="modal-header">
+              <h4 class="modal-title">Add Constant </h4>
+              <!-- <button type="button" class="close" (click)="modal.dismiss('Cross click')" aria-label="Close">
+                <span aria-hidden="true">&times;</span>
+              </button> -->
+            </div>
+            <div class="modal-body bg-white">
+              <div *ngIf="error">
+                <label> <span style="color:red">{{error}}</span></label>
+              </div>
+              
+              <div class="row mb-3">
+                <div class="col-md-12">
+                  <div class="form-group">
+                    <label for="eventname">Name<span style="color:red">*</span></label>
+                    <input type="text" class="form-control bg-white" [(ngModel)]="constant.name">
+                  </div>
+                </div>
+              </div>
+              <div class="row mb-3">
+                <div class="col-md-12">
+
+                  <div class="form-group">
+                    <label for="eventcode">Code<span style="color:red">*</span></label>
+                    <input type="text" class="form-control bg-white" [(ngModel)]="constant.code">
+                  </div>
+                </div>
+              </div>
+              <div class="row mb-3">
+                  <div class="col-md-12">
+                    <div class="form-group">
+                      <label for="eventname">Sequence<span style="color:red">*</span></label>
+                      <input type="text" class="form-control bg-white" (keypress)="isNumber($event)" [(ngModel)]="constant.sequence">
+                    </div>
+                  </div>
+                </div>
+                <div class="col-md-12 mb-3">
+                    <input type="checkbox"  [(ngModel)]="constant.active" autocomplete="off">
+                    <label>&nbsp;&nbsp;Active</label>
+                </div>
+              <div class="modal-footer">
+                <button type="reset" class="btn btn-primary" (click)="onSaveConstant()">Save</button>
+                <button type="button" class="btn btn-secondary" (click)="modal.close('Save click')">Close</button>
+              </div>
+            </div>
+          </ng-template>
+          <div class="row">
+            <div class="col-md-12">
+              <table class="table table-hover table-bordered table-striped mb-0 bg-white">
+                <thead>
+                  <tr>
+                    <th class="txtPossition">Name</th>
+                    <th class="txtPossition">Action</th>
+                  </tr>
+                </thead>
+                <tr  *ngFor="let s of constantResult;"  style="cursor:pointer" >
+                 <td class="txtPossition">{{s.name}}</td> 
+                <td class="btn-group float-right">
+                  
+                  <button type="button" (click)="view(s)" title="view" class="btn btn-success me-1" style="background-color: rgb(39, 155, 39); width:40px;" ><i
+                    class="fa fa-plus"></i></button>
+                  <button type="button" (click)="openConstant(content,s)" title="Edit" class="btn btn-primary btn-xs me-1" style="background-color:rgb(52, 121, 212) ;width:40px;"><i
+                      class="fa fa-edit"></i></button>
+                  <button type="button" (click)="deleteConstant(s)" title="Delete" class="btn btn-danger btn-xs" style="background-color:rgb(199, 66, 33);width:40px;"><i
+                      class="fa fa-trash"></i></button>
+                </td>
+                </tr>
+              </table>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-md-6" *ngIf="isConstantValueVisible">
+    <div class="card p-6">
+      <div class="card-body bg-white">
+        <div class="form-group">
+          <div class="row mb-3">
+            <div class="col-md-12">
+              <h3>Selected Constant: <b>{{ currentConstant?.name }} [{{ constantValueResult?.length }}]</b></h3>
+            </div>
+          </div>
+          <!-- Add Constant Value Button -->
+          <button class="btn btn-success btn-md mb-3" type="button" (click)="open(content, {})">
+            <i class="fa fa-plus"></i> Add Constant Value
+          </button>
+  
+          <!-- Search Bar -->
+          <div class="input-group mb-3">
+            <input
+              type="text"
+              class="form-control bg-white"
+              [(ngModel)]="searchval"
+              placeholder="Search..."
+              (keyup)="debouncedSearch()"
+            />
+            <div class="input-group-append">
+              <button class="btn btn-secondary" type="button" aria-label="Search" (click)="searchConstantValue()">
+                <i class="fa fa-search"></i>
+              </button>
+            </div>
+          </div>
+  
+          <!-- Modal Template for Add/Edit -->
+          <ng-template #content let-modal>
+            <div class="modal-header">
+              <h4 class="modal-title">{{ constantvalue._id ? 'Edit Constant Value' : 'Add Constant Value' }}</h4>
+              <!-- <button type="button" class="close" aria-label="Close" (click)="modal.dismiss('Cross click')">
+                <span aria-hidden="true">&times;</span>
+              </button> -->
+            </div>
+            <div class="modal-body bg-white">
+              <div *ngIf="error">
+                <label class="text-danger">{{ error }}</label>
+              </div>
+              <div class="form-group mb-3">
+                <label>Name<span class="text-danger">*</span></label>
+                <input type="text" class="form-control bg-white" [(ngModel)]="constantvalue.name" required />
+              </div>
+              <div class="form-group mb-3">
+                <label>Code<span class="text-danger">*</span></label>
+                <input type="text" class="form-control bg-white" [(ngModel)]="constantvalue.code" required />
+              </div>
+              <div class="form-group mb-3">
+                <label>Sequence<span class="text-danger">*</span></label>
+                <input
+                  type="text"
+                  class="form-control bg-white"
+                  (keypress)="isNumber($event)"
+                  [(ngModel)]="constantvalue.sequence"
+                  required
+                />
+              </div>
+              <div class="form-group mb-3">
+                <label>Ext 1</label>
+                <input class="form-control bg-white" [(ngModel)]="constantvalue.ext1" />
+              </div>
+              <div class="form-group mb-3">
+                <label>Ext 2</label>
+                <input class="form-control bg-white" [(ngModel)]="constantvalue.ext2" />
+              </div>
+              <div class="form-group mb-3">
+                <!-- <label>Ext 3</label> -->
+                <select class="form-control bg-white" [(ngModel)]="constantvalue.ext3" multiple>
+                  <option *ngFor="let empstatus of exams" [ngValue]="empstatus._id">{{ empstatus.exam_name }}</option>
+                </select>
+              </div>
+              <div class="form-group mb-3">
+                <input type="checkbox" [(ngModel)]="constantvalue.active" autocomplete="off"/>&nbsp;
+                <label> Active</label>
+              </div>
+            </div>
+            <div class="modal-footer">
+              <button type="reset" class="btn btn-primary" (click)="onSaveConstantValue()">Save</button>
+              <button type="button" class="btn btn-secondary" (click)="modal.close('Save click')">Close</button>
+            </div>
+          </ng-template>
+  
+          <!-- Constant Value Table -->
+          <div *ngIf="isConstantValueVisible" >
+            <table class="table table-hover table-bordered table-striped mb-0 bg-white">
+              <thead class="thead-default">
+                <tr>
+                  <th>Name</th>
+                  <th style="text-align: right;">Action</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr *ngFor="let t of constantValueResult" style="cursor: pointer">
+                  <td><a>{{ t.name }}</a></td>
+                  <td style="text-align: right">
+                    <button
+                      type="button"
+                      class="btn btn-primary btn-sm me-1"
+                      title="Edit"
+                      (click)="open(content, t)"
+                    >
+                      <i class="fa fa-edit"></i>
+                    </button>
+                    <button
+                      type="button"
+                      class="btn btn-danger btn-sm"
+                      title="Delete"
+                      (click)="deleteConstantValue(t)"
+                    >
+                      <i class="fa fa-trash"></i>
+                    </button>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+
+
+</div>
