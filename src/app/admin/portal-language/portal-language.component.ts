@@ -9,12 +9,12 @@ import { debounceTime, first } from "rxjs/operators";
   styleUrls: ["./portal-language.component.scss"]
 })
 export class PortalLanguageComponent implements OnInit {
-   selectedOption: any = {
+  selectedOption: any = {
     value: '',
     name: ''
-  }; 
-  @Input() tab: any; 
-   opts = [
+  };
+  @Input() tab: any;
+  opts = [
     { name: "Only English", value: "english" },
     { name: "Bi-Lingual", value: "bilingual" },
     { name: "Only Regional", value: "regional" }
@@ -26,8 +26,12 @@ export class PortalLanguageComponent implements OnInit {
       class: "btn btn-primary",
       type: "SELECT_ALL"
     },
-    { icon: "fas fa-angle-right", class: "btn btn-info", type: "SELECT_ONE" },
-    { icon: "fas fa-angle-left", class: "btn btn-info", type: "REMOVE_ONE" },
+    { icon: "fas fa-angle-right", 
+      class: "btn btn-info", 
+      type: "SELECT_ONE" },
+    { icon: "fas fa-angle-left", 
+      class: "btn btn-info", 
+      type: "REMOVE_ONE" },
     {
       icon: "fas fa-angle-double-left",
       class: "btn btn-danger",
@@ -39,11 +43,11 @@ export class PortalLanguageComponent implements OnInit {
   portalLanguages: any;
 
   constructor(private languageService: LanguageService,
-     private alert: AlertService
-    
-    ) {}
+    private alert: AlertService
 
-  ngOnInit() { 
+  ) { }
+
+  ngOnInit() {
     this.selectedOption = this.opts[0];
     this.loadAvailableLangs();
     this.languageService
@@ -92,7 +96,7 @@ export class PortalLanguageComponent implements OnInit {
       });
   }
 
- 
+
   onLangPrefClick(lang) {
     this.languageService
       .saveLangPreference(lang.value)
@@ -104,7 +108,7 @@ export class PortalLanguageComponent implements OnInit {
   }
 
   saveLangPref() {
-    var langs:any = [];
+    var langs: any = [];
 
     for (var i = 0; i < this.languages.length; i++) {
       if (this.languages[i].selected) {
@@ -115,8 +119,8 @@ export class PortalLanguageComponent implements OnInit {
       .addPortalLanguage(langs)
       .pipe(first())
       .subscribe(res => {
-        this.alert.s ("Languages updated sucessfully");
-        
+        this.alert.s("Languages updated sucessfully");
+
       });
   }
 
@@ -189,7 +193,7 @@ export class PortalLanguageComponent implements OnInit {
       this.languageService
         .addPortalLanguage(["english"])
         .pipe(first())
-        .subscribe(res => {});
+        .subscribe(res => { });
     }
   }
 }
