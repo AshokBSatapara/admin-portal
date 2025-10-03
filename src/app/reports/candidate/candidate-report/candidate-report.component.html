@@ -36,7 +36,7 @@
       <div class="row space-margin mb-4">
         <div class="col-md-6">
           <label>Report Type <app-required></app-required></label>
-            <select (change)="onChange($event.target.value)" class="form-control custom-select" placeholder="Please select Report Type" [(ngModel)]="candidate.reporttype">
+            <select (change)="onChange($event.target.value)" style="background-color:white"  class="form-control custom-select" placeholder="Please select Report Type" [(ngModel)]="candidate.reporttype">
               <option [ngValue]="undefined" disabled selected> Please Select Report Type </option>
               <option value="candidateData">Candidate Data</option>              
               <option value="categoryWiseAppSubmission">Category Wise Application Submission Report</option> 

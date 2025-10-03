@@ -124,7 +124,7 @@
         <div class="form-group">
           <div class="form-group">
             <label for="miniexp">Minimum Work Experience</label>
-            <input type="text" maxlength="2" placeholder="Please enter Minimum work experiance"
+            <input type="text" maxlength="2" placeholder="Please enter Minimum work experiance"  style="background-color:white" 
               (keypress)="isNumber($event)" [(ngModel)]="costInfoDetail.minworkexp" class="form-control">
           </div>
         </div>
@@ -139,7 +139,7 @@
       <div class="col-md-6">
         <div class="form-group">
           <label for="agelimit">Age Limit</label>
-          <input type="text" maxlength="2" placeholder="Please Enter Age Limit" (keypress)="isNumber($event)"
+          <input type="text" maxlength="2" placeholder="Please Enter Age Limit" (keypress)="isNumber($event)" style="background-color:white" 
             [(ngModel)]="costInfoDetail.agelimit" class="form-control">
         </div>
       </div>
@@ -156,7 +156,7 @@
       <div class="col-md-6">
         <div class="form-group">
           <label>Price</label>
-          <input #price type="text" placeholder="Please Enter Price" maxlength="10"
+          <input #price type="text" placeholder="Please Enter Price" maxlength="10" style="background-color:white" 
             (keypress)="validateFloatKeyPress($event)" [(ngModel)]="costInfoDetail.price"
             class="form-control">
         </div>
