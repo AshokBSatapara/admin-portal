@@ -56,7 +56,7 @@
           <select 
           (compareWith)="compareFn"
                multiple name="exam" 
-              class="custom-select" 
+               class="form-control custom-select" style="background-color:white;"
               [(ngModel)]="candidate.exam">
             <option [ngValue]="{}" > ---- ALL EXAMS ---- </option>
             <option *ngFor="let e of exam;" [ngValue]="e">{{e.exam_name}}</option>

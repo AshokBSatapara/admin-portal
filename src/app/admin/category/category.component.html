@@ -52,7 +52,7 @@
           <div class="col-md-6">
             <div class="form-group">
               <label for="eventname">Minimum Qualification<span style="color:red">*</span></label>
-              <select name="minqual" class="custom-select" [(ngModel)]="minqualification">
+              <select name="minqual"   class="custom-select form-control bg-white" [(ngModel)]="minqualification">
                 <option *ngFor="let minqual of eduList" value={{minqual.code}}>{{minqual.name}}</option>
               </select>
             </div>

@@ -12,7 +12,7 @@
           <div class="col-md-6">
             <div class="form-group">
               <label for="inputCategory">Category<span style="color:red">*</span></label>
-              <select name="category" placeholder="Please select Category" class="custom-select"
+              <select name="category" placeholder="Please select Category"   class="custom-select form-control bg-white" 
                 [(ngModel)]="costInfoDetail.category.id" [disabled]="false">
                 <option [ngValue]="''" disabled selected> Please select Category </option>
                 <option *ngFor="let category of categoryResult" value={{category._id}}>{{category.name}}</option>
@@ -22,7 +22,7 @@
           <div class="col-md-6">
             <div class="form-group">
               <label for="inputState">Gender<span style="color:red">*</span></label>
-              <select name="gender" placeholder="Please select Gender" class="custom-select"
+              <select name="gender" placeholder="Please select Gender"   class="custom-select form-control bg-white" 
                 [(ngModel)]="costInfoDetail.gender.id" [disabled]="false">
                 <option [ngValue]="''" disabled selected> Please select Gender </option>
                 <option *ngFor="let gender of genderResult" value={{gender._id}}>{{gender.name}}</option>
@@ -41,7 +41,7 @@
       <div class="col-md-6">
         <div class="form-group">
           <label>Misc Criteria</label>
-          <select name="misccriteria" placeholder="Please select Misc Criteria" class="custom-select"
+          <select name="misccriteria" placeholder="Please select Misc Criteria"   class="custom-select form-control bg-white" 
             [(ngModel)]="costInfoDetail.misc_criteria.id" [disabled]="false">
             <option [ngValue]="''" disabled selected> Please select Misc Criteria </option>
             <option *ngFor="let misc of miscResult" value={{misc._id}}>{{misc.name}}</option>
@@ -56,7 +56,7 @@
       <div class="col-md-6" *ngIf="isConstantValueVisible">
         <div class="form-group">
           <label>Location Selection</label>
-          <select name="location" placeholder="Please select location" class="custom-select"
+          <select name="location" placeholder="Please select location"   class="custom-select form-control bg-white" 
             [(ngModel)]="costInfoDetail.locationObj.id" [disabled]="false">
             <option [ngValue]="''" disabled selected> Please select Location </option>
             <option *ngFor="let loc of locationList" value={{loc._id}}>{{loc.name}}</option>
@@ -113,7 +113,7 @@
       <div class="col-md-6">
         <div class="form-group">
           <label for="qualification">Minimum Qualification<span style="color:red">*</span></label>
-          <select name="minqual" placeholder="Please select Minimum Qualification" class="custom-select"
+          <select name="minqual" placeholder="Please select Minimum Qualification"  class="custom-select form-control bg-white" 
             [(ngModel)]="costInfoDetail.minqualification.id" [disabled]="false">
             <option [ngValue]="''" disabled selected> Please select Minimum Qualification </option>
             <option *ngFor="let minqual of eduList" value={{minqual._id}}>{{minqual.name}}</option>

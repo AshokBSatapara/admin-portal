@@ -18,7 +18,7 @@
       <select 
       (compareWith)="compareFn"
            multiple name="exam" 
-          class="custom-select" 
+           class="custom-select form-control bg-white" 
           [(ngModel)]="reportFilter.examname">
         <option *ngFor="let e of exam;" [ngValue]="e">{{e.exam_name}}</option>
       </select>

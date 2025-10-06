@@ -22,14 +22,14 @@
     </div>
     <div class="row ">
       <div class="col-md-4">
-        <select name="exam" class="custom-select" [(ngModel)]="examid" style="background-color:white">
+        <select name="exam"   class="custom-select form-control bg-white"  [(ngModel)]="examid" style="background-color:white">
           <option [ngValue]="undefined"  selected> Please select Exam</option>
           <option *ngFor="let e of examlist;" value={{e._id}}>{{e.exam_name}}</option>
 
         </select>
       </div>
       <div class="col-md-4">
-        <select name="verificationstatus" class="custom-select" [(ngModel)]="appstatus" style="background-color:white">
+        <select name="verificationstatus"   class="custom-select form-control bg-white"  [(ngModel)]="appstatus" style="background-color:white">
           <option [ngValue]="undefined" disabled selected> Please select Status</option>
 
           <option *ngFor="let s of verificationStatusResult;" value={{s.code}}>{{s.name}}</option>

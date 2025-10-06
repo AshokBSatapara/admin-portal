@@ -38,8 +38,8 @@
             <select
             (compareWith)="compareFn"
             multiple
-            name="exam"
-            class="custom-select"
+              name="exam"
+               class="custom-select form-control bg-white" 
             [(ngModel)]="payment.status"
           >
             <option *ngFor="let e of paymentStatus" [ngValue]="e">{{
@@ -53,7 +53,7 @@
               (compareWith)="(compareFn)"
               multiple
               name="exam"
-              class="custom-select"
+                class="custom-select form-control bg-white" 
               [(ngModel)]="payment.exam"
             >
               <option *ngFor="let e of exam" [ngValue]="e">{{
@@ -63,7 +63,7 @@
           </div>
           <div class="col-md-4">
             <label>Report Type <app-required></app-required></label>
-            <select class="form-control custom-select" placeholder="Please select Report Type" [(ngModel)]="payment.reporttype">
+            <select   class="custom-select form-control bg-white"  placeholder="Please select Report Type" [(ngModel)]="payment.reporttype">
               <option [ngValue]="''" disabled> Summary View </option>              
               <option>Detail View</option>
             </select>

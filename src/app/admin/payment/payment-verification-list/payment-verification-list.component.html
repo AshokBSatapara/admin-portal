@@ -29,7 +29,7 @@
     <div class="row">
       <div class="col-md-4">
       
-        <select name="exam"  class="custom-select" [(ngModel)]="examid">
+        <select name="exam"    class="custom-select form-control bg-white"  [(ngModel)]="examid">
           <option [ngValue]="undefined" disabled selected> Please select Exam</option>
           <option *ngFor="let e of examlist;" value={{e._id}}>{{e.exam_name}}</option>
 
@@ -38,7 +38,7 @@
 
       <div class="col-md-4">
        
-        <select name="payment" class="custom-select" [(ngModel)]="status">
+        <select name="payment" class="form-control custom-select bg-white" [(ngModel)]="status">
           <option [ngValue]="undefined" disabled selected> Please select payment Status</option>
           <option *ngFor="let c of statusResult" [ngValue]="c">{{c.name}}</option>
         </select>
